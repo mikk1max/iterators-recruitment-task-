@@ -1,6 +1,6 @@
-import { BASE_URL } from "@/constants/links";
-import { DailyForecast, WeatherDetails } from "@/models/Weather";
-import axios from "axios";
+import { BASE_URL } from '@/constants/links';
+import { DailyForecast, WeatherDetails } from '@/models/Weather';
+import axios from 'axios';
 
 const API_KEY = process.env.EXPO_PUBLIC_OPEN_WEATHER_API_KEY;
 
@@ -9,7 +9,7 @@ const aggregateHourlyToDaily = (hourlyData: any[]): DailyForecast[] => {
   const result: DailyForecast[] = [];
 
   hourlyData.forEach((item) => {
-    const dateKey = new Date(item.dt * 1000).toLocaleDateString("en-US");
+    const dateKey = new Date(item.dt * 1000).toLocaleDateString('en-US');
     if (!dailyMap.has(dateKey)) {
       dailyMap.set(dateKey, []);
     }
@@ -45,10 +45,10 @@ const aggregateHourlyToDaily = (hourlyData: any[]): DailyForecast[] => {
 
     result.push({
       dt: dayData[0].dt,
-      date: new Date(dayData[0].dt * 1000).toLocaleDateString("pl-PL", {
-        weekday: "long",
-        day: "numeric",
-        month: "short",
+      date: new Date(dayData[0].dt * 1000).toLocaleDateString('pl-PL', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short',
       }),
       tempDay: tempDay,
       tempNight: tempNight,
@@ -78,15 +78,15 @@ export const fetchWeatherForecast = async (
   try {
     const response = await axios.get(url);
 
-    const cityName = response.data.city.name || "Nieznane Miasto";
+    const cityName = response.data.city.name || 'Nieznane Miasto';
     const hourlyData = response.data.list;
     const forecasts = aggregateHourlyToDaily(hourlyData);
 
     return { forecasts, cityName };
   } catch (error) {
-    console.error("Błąd pobierania prognozy (5-dniowej):", error);
+    console.error('Błąd pobierania prognozy (5-dniowej):', error);
     throw new Error(
-      "Nie udało się pobrać prognozy pogody. Sprawdź połączenie lub klucz API."
+      'Nie udało się pobrać prognozy pogody. Sprawdź połączenie lub klucz API.'
     );
   }
 };

@@ -1,5 +1,5 @@
-import React from "react";
-import { Button, StyleSheet, Text, View } from "react-native";
+import React from 'react';
+import { Button, StyleSheet, Text, View } from 'react-native';
 
 interface ErrorScreenProps {
   title: string;
@@ -27,9 +27,9 @@ export default function ErrorScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f5f5f5",
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
     padding: 20,
   },
   icon: {
@@ -38,18 +38,18 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontSize: 22,
-    fontWeight: "bold",
-    color: "#d9534f",
-    textAlign: "center",
+    fontWeight: 'bold',
+    color: '#d9534f',
+    textAlign: 'center',
     marginBottom: 10,
   },
   detailsText: {
     fontSize: 16,
-    color: "#555",
-    textAlign: "center",
+    color: '#555',
+    textAlign: 'center',
     marginBottom: 30,
   },
   buttonContainer: {
-    width: "60%",
+    width: '60%',
   },
 });

@@ -1,11 +1,11 @@
-import { store } from "@/store/store";
-import { Stack } from "expo-router";
-import React from "react";
-import { Provider } from "react-redux";
+import { store } from '@/store/store';
+import { Stack } from 'expo-router';
+import React from 'react';
+import { Provider } from 'react-redux';
 
 const globalHeaderStyle = {
-  headerStyle: { backgroundColor: "white" },
-  headerTintColor: "black",
+  headerStyle: { backgroundColor: 'white' },
+  headerTintColor: 'black',
 };
 
 export default function RootLayout() {
@@ -15,16 +15,16 @@ export default function RootLayout() {
         <Stack.Screen
           name="index"
           options={{
-            title: "Prognoza Pogody",
+            title: 'Prognoza Pogody',
             ...globalHeaderStyle,
           }}
         />
         <Stack.Screen
           name="[dt]"
           options={{
-            title: "Szczegóły Dnia",
+            title: 'Szczegóły Dnia',
             ...globalHeaderStyle,
-            headerBackTitle: "Wstecz",
+            headerBackTitle: 'Wstecz',
           }}
         />
       </Stack>

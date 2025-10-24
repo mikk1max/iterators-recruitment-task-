@@ -1,5 +1,5 @@
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 interface DetailRowProps {
   label: string;
@@ -19,12 +19,12 @@ export default function DetailRow({ label, value, icon }: DetailRowProps) {
 
 const styles = StyleSheet.create({
   detailRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#eee",
+    borderBottomColor: '#eee',
   },
   detailIcon: {
     fontSize: 22,
@@ -33,14 +33,14 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 16,
-    color: "#333",
+    color: '#333',
     flex: 0.6,
   },
   detailValue: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: "#000",
+    fontWeight: 'bold',
+    color: '#000',
     flex: 0.3,
-    textAlign: "right",
+    textAlign: 'right',
   },
 });

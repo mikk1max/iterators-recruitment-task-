@@ -1,9 +1,9 @@
-import { WeatherState } from "@/models/Weather";
-import { createSlice } from "@reduxjs/toolkit";
-import { loadWeather } from "./operations";
+import { WeatherState } from '@/models/Weather';
+import { createSlice } from '@reduxjs/toolkit';
+import { loadWeather } from './operations';
 
 const initialState: WeatherState = {
-  city: "",
+  city: '',
   latitude: null,
   longitude: null,
   forecasts: [],
@@ -12,7 +12,7 @@ const initialState: WeatherState = {
 };
 
 const weatherSlice = createSlice({
-  name: "weather",
+  name: 'weather',
   initialState,
   reducers: {
     clearError: (state) => {
@@ -36,7 +36,7 @@ const weatherSlice = createSlice({
         state.isLoading = false;
         state.error =
           action.error.message ||
-          "Wystąpił nieznany błąd podczas pobierania pogody.";
+          'Wystąpił nieznany błąd podczas pobierania pogody.';
         state.forecasts = [];
       });
   },

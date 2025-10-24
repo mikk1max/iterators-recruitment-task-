@@ -1,12 +1,12 @@
-import React from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import React from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 interface LoadingScreenProps {
   message?: string;
 }
 
 export default function LoadingScreen({
-  message = "Ładowanie...",
+  message = 'Ładowanie...',
 }: LoadingScreenProps) {
   return (
     <View style={styles.container}>
@@ -19,13 +19,13 @@ export default function LoadingScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f5f5f5",
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
   },
   messageText: {
     marginTop: 15,
     fontSize: 16,
-    color: "#555",
+    color: '#555',
   },
 });

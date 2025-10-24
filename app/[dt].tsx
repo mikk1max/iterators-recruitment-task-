@@ -1,20 +1,20 @@
-import DetailRow from "@/components/ui/DetailRow";
-import { ICON_URL } from "@/constants/links";
-import { DailyForecast } from "@/models/Weather";
-import { useLocalSearchParams } from "expo-router";
-import React, { useMemo } from "react";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import DetailRow from '@/components/ui/DetailRow';
+import { ICON_URL } from '@/constants/links';
+import { DailyForecast } from '@/models/Weather';
+import { useLocalSearchParams } from 'expo-router';
+import React, { useMemo } from 'react';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function DetailsScreen() {
   const params = useLocalSearchParams();
   const { forecastData } = params;
 
   const forecast: DailyForecast | null = useMemo(() => {
-    if (typeof forecastData === "string") {
+    if (typeof forecastData === 'string') {
       try {
         return JSON.parse(forecastData) as DailyForecast;
       } catch (e) {
-        console.error("Błąd parsowania danych prognozy:", e);
+        console.error('Błąd parsowania danych prognozy:', e);
       }
     }
     return null;
@@ -76,18 +76,18 @@ export default function DetailsScreen() {
 const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
   },
   contentContainer: {
     padding: 20,
   },
   header: {
-    backgroundColor: "#808080ff",
+    backgroundColor: '#808080ff',
     padding: 20,
     borderRadius: 15,
     marginBottom: 20,
-    alignItems: "center",
-    shadowColor: "#000",
+    alignItems: 'center',
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -102,46 +102,46 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: "600",
-    color: "#333",
-    textAlign: "center",
+    fontWeight: '600',
+    color: '#333',
+    textAlign: 'center',
     marginBottom: 15,
   },
   description: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#fff",
+    fontWeight: '600',
+    color: '#fff',
     marginBottom: 5,
     marginTop: 5,
   },
   mainTemp: {
     fontSize: 32,
-    fontWeight: "bold",
-    color: "#fff",
+    fontWeight: 'bold',
+    color: '#fff',
   },
   detailsBox: {
     padding: 15,
-    backgroundColor: "#f9f9f9",
+    backgroundColor: '#f9f9f9',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#eee",
+    borderColor: '#eee',
   },
   errorContainer: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 20,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
   },
   errorText: {
     fontSize: 20,
-    color: "red",
-    textAlign: "center",
+    color: 'red',
+    textAlign: 'center',
     marginBottom: 10,
   },
   hintText: {
     fontSize: 14,
-    color: "#666",
-    textAlign: "center",
+    color: '#666',
+    textAlign: 'center',
   },
 });

@@ -1,7 +1,7 @@
-import * as Device from "expo-device";
-import * as Location from "expo-location";
-import { useCallback, useEffect, useState } from "react";
-import { Platform } from "react-native";
+import * as Device from 'expo-device';
+import * as Location from 'expo-location';
+import { useCallback, useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 
 interface LocationData {
   lat: number;
@@ -23,18 +23,18 @@ export function useLocation(): UseLocationResult {
     setError(null);
     setLocation(null);
 
-    if (Platform.OS === "android" && !Device.isDevice) {
+    if (Platform.OS === 'android' && !Device.isDevice) {
       setError(
-        "Geolokalizacja może nie działać w emulatorze. Uruchom na urządzeniu!"
+        'Geolokalizacja może nie działać w emulatorze. Uruchom na urządzeniu!'
       );
       return;
     }
 
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
+      if (status !== 'granted') {
         setError(
-          "Brak uprawnień do lokalizacji. Sprawdź ustawienia aplikacji."
+          'Brak uprawnień do lokalizacji. Sprawdź ustawienia aplikacji.'
         );
         return;
       }
@@ -50,9 +50,9 @@ export function useLocation(): UseLocationResult {
       const { latitude, longitude } = position.coords;
       setLocation({ lat: latitude, lon: longitude });
     } catch (err) {
-      console.error("Błąd lokalizacji:", err);
+      console.error('Błąd lokalizacji:', err);
       setError(
-        "Nie udało się uzyskać współrzędnych GPS. Sprawdź, czy GPS jest włączony."
+        'Nie udało się uzyskać współrzędnych GPS. Sprawdź, czy GPS jest włączony.'
       );
     }
   }, []);
